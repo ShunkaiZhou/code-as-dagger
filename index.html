@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#007f78">
+  <title>Code as DAgger: Teaching Robot Policies to Recover through Agentic Coding</title>
+  <meta name="description" content="Code as DAgger uses reusable, agent-written programs to generate diverse recovery trajectories and teach robot policies to recover from failures.">
+  <link rel="canonical" href="https://shunkaizhou.github.io/code-as-dagger/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Code as DAgger">
+  <meta property="og:description" content="Teaching Robot Policies to Recover through Agentic Coding">
+  <meta property="og:url" content="https://shunkaizhou.github.io/code-as-dagger/">
+  <meta property="og:image" content="https://shunkaizhou.github.io/code-as-dagger/assets/images/teaser.webp">
+  <meta property="og:image:alt" content="Code as DAgger generates diverse recovery experience with a reusable program.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="wordmark" href="#top"><span aria-hidden="true">&lt;/&gt;</span> code-as-dagger</a>
+      <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#experiments">Experiments</a></div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero container" aria-labelledby="paper-title">
+      <h1 id="paper-title"><span class="title-name">Code as <span>DAgger</span><span class="sr-only">:</span></span><span class="title-subtitle">Teaching Robot Policies to Recover<br class="desktop-break"> through Agentic Coding</span></h1>
+      <div class="authors" aria-label="Authors">
+        <div class="author-row"><span>Shunkai Zhou<sup>1,*</sup></span><span>Puzhen Yuan<sup>2,3,*</sup></span><span>Yanjiang Guo<sup>2,3,*</sup></span></div>
+        <div class="author-row"><span>Yingdian Cao<sup>1</sup></span><span>Jianyu Chen<sup>2,3,†</sup></span><span>Hongbin Zha<sup>1,4,†</sup></span></div>
+      </div>
+      <div class="affiliations"><span><sup>1</sup>Peking University</span><span><sup>2</sup>Robotera</span><span><sup>3</sup>Tsinghua University</span><span><sup>4</sup>Anqing Normal University</span></div>
+      <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+      <div class="resources" aria-label="Paper resources">
+        <button class="resource resource-paper" type="button" disabled aria-label="arXiv — Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg><span>arXiv</span><span class="resource-status">Coming soon</span></button>
+        <button class="resource resource-code" type="button" disabled aria-label="Code — Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>Code</span><span class="resource-status">Coming soon</span></button>
+      </div>
+    </section>
+    <div class="container teaser-wrap"><figure class="paper-figure teaser">
+      <a class="figure-link" href="assets/images/teaser.webp" aria-label="Enlarge image: Comparison of reinforcement learning, human DAgger, generalist agents, and Code as DAgger.">
+        <img src="assets/images/teaser.webp" width="2201" height="1891" alt="Comparison of reinforcement learning, human DAgger, generalist agents, and Code as DAgger." fetchpriority="high">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption>Prior approaches use RL, human-in-the-loop DAgger, or guidance from generalist agents to help robot policies recover from out-of-distribution (OOD) states. Code as DAgger first observe failure patterns in rollout trajectories and then generate reusable program that actively perturbs task execution to generate diverse recovery experience.</figcaption>
+    </figure></div>
+
+    <section id="abstract" class="section abstract-section" aria-labelledby="abstract-title">
+      <div class="reading-width">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="abstract-text"><p>End-to-end robot policies trained on expert demonstrations via imitation learning have achieved great success across wide range of tasks. However, small errors can compound during rollouts, leading policies into out-of-distribution (OOD) states from which they struggle to recover. Dataset Aggregation (DAgger) addresses this problem by collecting expert corrections on states visited by the policy, often with a human in the loop. More recently, generalist agents have been used to provide recovery guidance, but querying them repeatedly during rollouts incurs substantial latency and cost. </p><p>We introduce <strong>Code as DAgger</strong>, a framework that uses reusable code to help robot policies learn recovery behaviors efficiently. For each task, a generalist agent analyzes the task structure and a small set of policy rollouts to identify observed failures and anticipate potential ones. It then synthesizes a single program that introduces perturbations to broaden the range of states the policy encounters, and executes recovery actions. Once generated, the program runs autonomously during subsequent rollouts without further agent calls. This approach automates the collection of targeted recovery data and enables us to train a generalist robot policy that recovers more reliably from failures. </p><p>Across six RoboDojo tasks under Clean and Random conditions, our method improves average task success from 25.7% to 59.3% and recovery success from 23.3% to 52.0% compared with an expert-trained π<sub>0.5</sub>.</p></div>
+      </div>
+    </section>
+
+    <section id="method" class="section container" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <p class="section-lead">From policy failures to reusable code teachers.</p>
+      <figure class="paper-figure ">
+      <a class="figure-link" href="assets/images/method.webp" aria-label="Enlarge image: A generalist agent constructs and validates reusable perturbation and recovery code, then collects trajectories to train a shared VLA.">
+        <img src="assets/images/method.webp" width="2801" height="1472" alt="A generalist agent constructs and validates reusable perturbation and recovery code, then collects trajectories to train a shared VLA." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>Overview of Code as DAgger.</strong> Given task instructions, expert demonstrations, and a small set of failed policy rollouts, a generalist agent analyzes task structure and execution errors to construct a unified program for task execution, parameterized perturbations, and recovery. The program is refined through interaction with environments. Once frozen, it varies perturbation parameters to generate diverse recovery trajectories without further agent calls. These trajectories are combined with expert demonstrations from multiple tasks to train a shared robot policy.</figcaption>
+    </figure>
+    </section>
+
+    <section id="experiments" class="section experiments-section" aria-labelledby="experiments-title">
+      <div class="container">
+        <h2 id="experiments-title">Experiments</h2>
+        <article class="experiment" aria-labelledby="simulation-title">
+          <h3 id="simulation-title">Six tasks, two visual conditions</h3>
+          <figure class="paper-figure scenario-figure">
+      <a class="figure-link" href="assets/images/scenarios.webp" aria-label="Enlarge image: Pour Liquid, Stack Blocks, Push T, Stack Bowls, Sort Nesting Dolls, and Make Toast under Clean and Random conditions.">
+        <img src="assets/images/scenarios.webp" width="2201" height="1156" alt="Pour Liquid, Stack Blocks, Push T, Stack Bowls, Sort Nesting Dolls, and Make Toast under Clean and Random conditions." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>RoboDojo evaluation scenarios.</strong> Initial states of the six tasks under Clean and Random conditions.</figcaption>
+    </figure>
+          <div class="metrics" aria-label="Average success rates: expert-trained pi 0.5 versus Ours plus">
+            <div class="metric"><h4>Task success</h4><div class="metric-values"><span class="baseline">25.7<span>%</span></span><span class="metric-arrow" aria-hidden="true">→</span><strong>59.3<span>%</span></strong></div><p>π<sub>0.5</sub> <span>vs.</span> Ours<sup>+</sup></p></div>
+            <div class="metric"><h4>Recovery success</h4><div class="metric-values"><span class="baseline">23.3<span>%</span></span><span class="metric-arrow" aria-hidden="true">→</span><strong>52.0<span>%</span></strong></div><p>π<sub>0.5</sub> <span>vs.</span> Ours<sup>+</sup></p></div>
+          </div>
+          <p class="metric-note">Averaged over all 12 task–condition combinations. π<sub>0.5</sub>: 20k training updates; Ours<sup>+</sup>: 60k.</p>
+          <details class="result-details"><summary>Full task performance and training-budget comparisons</summary><figure class="paper-figure ">
+      <a class="figure-link" href="assets/images/task-results.webp" aria-label="Enlarge image: Task performance table: average success is 25.7% for pi 0.5, 34.0% for duration-matched training, 51.3% for Ours, and 59.3% for Ours plus.">
+        <img src="assets/images/task-results.webp" width="2801" height="1030" alt="Task performance table: average success is 25.7% for pi 0.5, 34.0% for duration-matched training, 51.3% for Ours, and 59.3% for Ours plus." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>Task performance and recovery-data effectiveness on six RoboDojo tasks.</strong> We report Score and success rate (SR, %) over 25 episodes per task and condition; higher is better. Avg. is the unweighted mean across all 12 task–condition combinations. For each metric, the best result in each column is bolded, including ties. Ours<sub>dur</sub> replaces half of the expert demonstrations with recovery trajectories of equal total recorded duration. Ours and Ours<sup>+</sup> use the full recovery-augmented training corpus.</figcaption>
+    </figure></details>
+        </article>
+
+        <article class="experiment" aria-labelledby="recovery-title">
+          <h3 id="recovery-title">Learning to recover</h3>
+          <figure class="paper-figure ">
+      <a class="figure-link" href="assets/images/recovery.webp" aria-label="Enlarge image: Matched recovery sequences comparing the baseline with Ours plus on pouring, making toast, stacking blocks, and sorting nesting dolls.">
+        <img src="assets/images/recovery.webp" width="2801" height="1551" alt="Matched recovery sequences comparing the baseline with Ours plus on pouring, making toast, stacking blocks, and sorting nesting dolls." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>Qualitative comparison of recovery behavior.</strong> The π<sub>0.5</sub> baseline and Ours<sup>+</sup> start from matched perturbed states under Clean and Random conditions. Each row presents one task, with temporally ordered frames for the baseline on the left and Ours<sup>+</sup> on the right. The examples show the policies’ responses to misaligned approaches to the bottle, toaster button, block, and nesting doll. Main images provide a third-person overview from the High camera, while upper-left insets show synchronized right-wrist camera views, highlighting the local spatial relationship between the gripper and the target. Timestamps denote elapsed time from the start of recovery execution and are reported independently for each policy.</figcaption>
+    </figure>
+          <details class="result-details"><summary>Full recovery success rates</summary><figure class="paper-figure ">
+      <a class="figure-link" href="assets/images/recovery-results.webp" aria-label="Enlarge image: Recovery success across six tasks and two conditions: 23.3% on average for the baseline and 52.0% for Ours plus.">
+        <img src="assets/images/recovery-results.webp" width="2801" height="453" alt="Recovery success across six tasks and two conditions: 23.3% on average for the baseline and 52.0% for Ours plus." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>Recovery from stage-specific execution deviations.</strong> We report recovery success rate (RSR, %) over 25 perturbed states per task and condition. New states and perturbation parameters are sampled from the agent-designed error types using the seed-2 configurations. Both policies start from the same states and must complete the task within the same execution budget. Avg. is the unweighted mean across all 12 task–condition combinations. Higher is better; the best results in each column are bolded, including ties.</figcaption>
+    </figure></details>
+        </article>
+
+        <article class="experiment" aria-labelledby="generalization-title">
+          <h3 id="generalization-title">Generalization to new tasks</h3>
+          <figure class="paper-figure ">
+      <a class="figure-link" href="assets/images/generalization.webp" aria-label="Enlarge image: Unseen task executions: Put Block into Bowl, 10 out of 10; Pour Liquid into Bowl, 10 out of 10; Push Block to Pad, 8 out of 10.">
+        <img src="assets/images/generalization.webp" width="2801" height="1104" alt="Unseen task executions: Put Block into Bowl, 10 out of 10; Pour Liquid into Bowl, 10 out of 10; Push Block to Pad, 8 out of 10." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>Generalization beyond the fine-tuning tasks.</strong> Example executions of Ours<sup>+</sup> on three tasks excluded from the six-task fine-tuning corpus. Without further fine-tuning, the policy succeeds in 10/10 rollouts on Put Block into Bowl, 10/10 on Pour Liquid into Bowl, and 8/10 on Push Block to Pad. Timestamps indicate elapsed time in the illustrated executions.</figcaption>
+    </figure>
+        </article>
+
+        <article class="experiment" aria-labelledby="real-title">
+          <h3 id="real-title">Recovery learning in the real world</h3>
+          <figure class="paper-figure real-figure">
+      <a class="figure-link" href="assets/images/real-world.webp" aria-label="Enlarge image: Physical dual-arm robot with high-view and wrist cameras, and real-world Stack Blocks and Stack Bowls tasks.">
+        <img src="assets/images/real-world.webp" width="2201" height="643" alt="Physical dual-arm robot with high-view and wrist cameras, and real-world Stack Blocks and Stack Bowls tasks." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>Real-world evaluation setup.</strong> (a) Dual-arm platform with a high-view camera and two wrist cameras. (b–c) High-view images of Stack Blocks and Stack Bowls, respectively.</figcaption>
+    </figure>
+          <div class="real-result">
+            <p class="real-highlight"><strong>52% <span>→</span> 70%</strong><span>Average real-world task success</span></p>
+            <p>Adding simulated recovery trajectories improves success on both Stack Blocks and Stack Bowls.</p>
+          </div>
+          <details class="result-details"><summary>Full real-world results</summary><figure class="paper-figure small-table">
+      <a class="figure-link" href="assets/images/real-results.webp" aria-label="Enlarge image: Real-world success: Stack Blocks improves from 44% to 64%; Stack Bowls from 60% to 76%; average from 52% to 70%.">
+        <img src="assets/images/real-results.webp" width="1601" height="394" alt="Real-world success: Stack Blocks improves from 44% to 64%; Stack Bowls from 60% to 76%; average from 52% to 70%." loading="lazy" decoding="async">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M10 7v6M7 10h6"/></svg> Enlarge</span>
+      </a>
+      <figcaption><strong>Real-world task performance.</strong> Both methods train a shared policy on the two tasks using 100 real-world demonstrations per task. Ours additionally uses 1,000 simulated recovery trajectories per task. Success rates (%) are measured over 25 rollouts per task with matched initial layouts. Avg. is the mean across the two tasks.</figcaption>
+    </figure></details>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container"><span>Code as DAgger</span><a href="#top">Back to top</a></footer>
+  <dialog class="image-dialog" aria-label="Enlarged figure">
+    <div class="dialog-toolbar"><p>Figure preview</p><button class="dialog-close" type="button" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div>
+    <div class="dialog-scroll"><img class="dialog-image" alt=""></div>
+    <p class="dialog-help">Scroll to explore the figure. Press Esc or Close to return.</p>
+  </dialog>
+</body>
+</html>
