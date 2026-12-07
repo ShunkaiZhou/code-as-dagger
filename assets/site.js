@@ -1,4 +1,23 @@
 (() => {
+  const copyButton = document.querySelector('#copy-citation');
+  const citationCode = document.querySelector('#citation-code');
+  const citationStatus = document.querySelector('#citation-status');
+  if (copyButton && citationCode && citationStatus) {
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citationCode.textContent.trim());
+        citationStatus.textContent = 'BibTeX copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(citationCode);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        citationStatus.textContent = 'Citation selected. Use your browser’s Copy command to copy it.';
+      }
+    });
+  }
+
   const dialog = document.querySelector('.image-dialog');
   const preview = dialog.querySelector('.dialog-image');
   const scrollArea = dialog.querySelector('.dialog-scroll');
