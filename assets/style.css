@@ -68,7 +68,6 @@ h2::after { content: ""; display: block; width: 36px; height: 3px; margin: 17px 
 .experiment { padding-top: 48px; }
 .experiment + .experiment { margin-top: 55px; border-top: 1px solid var(--line); }
 h3 { margin-bottom: 28px; color: var(--ink); text-align: center; font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; }
-.scenario-figure { max-width: 870px; margin-inline: auto; }
 .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 870px; margin: 38px auto 0; padding: 25px 0; background: #f4f9f7; border-block: 1px solid #dcebe5; }
 .metric { padding-inline: 15px; text-align: center; }
 .metric + .metric { border-left: 1px solid #ceded8; }
