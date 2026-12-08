@@ -12,10 +12,11 @@ Open `index.html` directly, or run `python -m http.server 8000 --bind 127.0.0.1`
 
 - `index.html`: title, authors, abstract, captions, and experiment summaries.
 - `assets/style.css`: layout, typography, and colors sampled from the teaser.
-- `assets/site.js`: figure enlargement and navigation.
+- `assets/site.js`: video playback, figure enlargement, citation copying, and navigation.
+- `assets/video/video_arxiv.mp4`: original H.264/AAC paper video, loaded when the Video button is clicked.
 - `assets/images/`: five figures exported directly from the supplied original PDFs as SVG, plus three vector tables from the manuscript. Text and line art remain vector-based; embedded photographs retain their source pixels. `teaser-social.png` is only the fallback image for social link previews.
 
-The page is standalone HTML/CSS/JavaScript. It requires no build step, third-party scripts, or external font service. The arXiv button links to https://arxiv.org/abs/2612.10332, and the citation includes the paper's arXiv identifier. Code remains disabled with a “Coming soon” label; replace it with the actual code link when released.
+The page is standalone HTML/CSS/JavaScript. It requires no build step, third-party scripts, or external font service. The arXiv button links to https://arxiv.org/abs/2612.10332, and the citation includes the paper's arXiv identifier. The Video button opens a responsive player with native playback and fullscreen controls. Closing the dialog pauses playback; without JavaScript, the link opens the MP4 directly.
 
 ## GitHub Pages
 

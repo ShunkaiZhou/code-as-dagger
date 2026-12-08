@@ -37,7 +37,7 @@
       <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
       <div class="resources" aria-label="Paper resources">
         <a class="resource resource-paper" href="https://arxiv.org/abs/2612.10332" target="_blank" rel="noopener noreferrer" aria-label="Read the paper on arXiv (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg><span>arXiv</span></a>
-        <button class="resource resource-code" type="button" disabled aria-label="Code — Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>Code</span><span class="resource-status">Coming soon</span></button>
+        <a class="resource resource-video" href="assets/video/video_arxiv.mp4" aria-haspopup="dialog" aria-controls="video-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>Video</span></a>
       </div>
     </section>
     <div class="container teaser-wrap"><figure class="paper-figure teaser">
@@ -156,6 +156,10 @@
     </section>
   </main>
   <footer class="site-footer container"><span>Code as DAgger</span><a href="#top">Back to top</a></footer>
+  <dialog id="video-dialog" class="video-dialog" aria-labelledby="video-title">
+    <div class="dialog-toolbar"><p id="video-title">Code as DAgger · Video</p><button class="dialog-close" type="button" aria-label="Close video">Close <span aria-hidden="true">×</span></button></div>
+    <video class="dialog-video" controls playsinline preload="none" aria-label="Code as DAgger video">Your browser does not support embedded video. <a href="assets/video/video_arxiv.mp4">Open the video</a>.</video>
+  </dialog>
   <dialog class="image-dialog" aria-label="Enlarged figure">
     <div class="dialog-toolbar"><p>Figure preview</p><button class="dialog-close" type="button" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div>
     <div class="dialog-scroll"><img class="dialog-image" alt=""></div>

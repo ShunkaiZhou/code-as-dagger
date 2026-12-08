@@ -18,6 +18,32 @@
     });
   }
 
+  const videoLink = document.querySelector('.resource-video');
+  const videoDialog = document.querySelector('.video-dialog');
+  const video = videoDialog?.querySelector('video');
+  if (videoLink && video && typeof videoDialog.showModal === 'function') {
+    videoLink.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!video.getAttribute('src')) video.src = videoLink.href;
+      videoDialog.showModal();
+      document.body.classList.add('dialog-open');
+      // Native controls remain available if the browser requires another tap.
+      video.play().catch(() => {});
+    });
+    videoDialog.querySelector('.dialog-close').addEventListener('click', () => videoDialog.close());
+    videoDialog.addEventListener('click', event => {
+      if (event.target !== videoDialog) return;
+      const rect = videoDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) videoDialog.close();
+    });
+    videoDialog.addEventListener('close', () => {
+      video.pause();
+      document.body.classList.remove('dialog-open');
+      videoLink.focus({ preventScroll: true });
+    });
+  }
+
   const dialog = document.querySelector('.image-dialog');
   const preview = dialog.querySelector('.dialog-image');
   const scrollArea = dialog.querySelector('.dialog-scroll');
