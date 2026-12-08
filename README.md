@@ -15,7 +15,7 @@ Open `index.html` directly, or run `python -m http.server 8000 --bind 127.0.0.1`
 - `assets/site.js`: figure enlargement and navigation.
 - `assets/images/`: five figures exported directly from the supplied original PDFs as SVG, plus three vector tables from the manuscript. Text and line art remain vector-based; embedded photographs retain their source pixels. `teaser-social.png` is only the fallback image for social link previews.
 
-The page is standalone HTML/CSS/JavaScript. It requires no build step, third-party scripts, or external font service. arXiv and Code intentionally remain disabled with “Coming soon” labels. When released, replace those buttons with links to the actual paper and code.
+The page is standalone HTML/CSS/JavaScript. It requires no build step, third-party scripts, or external font service. The arXiv button links to https://arxiv.org/abs/2612.10332, and the citation includes the paper's arXiv identifier. Code remains disabled with a “Coming soon” label; replace it with the actual code link when released.
 
 ## GitHub Pages
 

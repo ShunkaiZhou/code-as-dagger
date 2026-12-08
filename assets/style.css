@@ -43,6 +43,8 @@ h1 { color: var(--ink); font-weight: 650; letter-spacing: -.035em; line-height: 
 .resources { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 26px; }
 .resource { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; padding: .65rem 1.15rem; border: 0; border-radius: 7px; color: #fff; font-weight: 600; font-size: .97rem; opacity: 1; cursor: default; }
 .resource-paper { background: var(--teal); }
+.resource[href] { cursor: pointer; text-decoration: none; }
+.resource-paper[href]:hover { background: var(--teal-dark); }
 .resource-code { background: var(--ink); }
 .resource svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .resource-status { font-size: .875rem; font-weight: 400; padding-left: .65rem; border-left: 1px solid rgb(255 255 255 / 35%); }
