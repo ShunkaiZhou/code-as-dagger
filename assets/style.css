@@ -37,6 +37,8 @@ h1 { color: var(--ink); font-weight: 650; letter-spacing: -.035em; line-height: 
 .title-subtitle { display: block; max-width: 920px; margin: 15px auto 0; font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 500; line-height: 1.3; letter-spacing: -.025em; }
 .authors { display: grid; gap: .35rem; margin-top: 30px; color: var(--ink); font-size: 1.15rem; }
 .author-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem; }
+.authors a { color: var(--teal-dark); text-decoration: none; }
+.authors a:hover { text-decoration: underline; }
 .authors sup { color: var(--teal); }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; margin: 19px auto 0; max-width: 920px; font-size: 1rem; }
 .author-notes { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: 10px; color: var(--muted); font-size: .875rem; }
